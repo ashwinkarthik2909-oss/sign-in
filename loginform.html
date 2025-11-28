@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css" >
+    <title>Animated Login Form</title>
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+            <div class="path"></div>
+            <div class="form" id="form">
+                <h1>Login</h1><br><br>
+                <Label>Username</Label><br><br><br>
+                <input type="text"><br><br>
+                <label>Password</label><br><br><br>
+                <input type="password"><br><br>
+                <button id="button">Sign in</button>
+            </div>
+                <img src="man.jpg" id="man">
+                <img src="youtube.png" id="youtube">
+                <h2 id="head">ASHWIN &nbsp;KARTHIK</h2>
+            
+        </div>
+    </div>
+    
+</body>
+</html>
+
+<script>
+    const box  = document.querySelector('.box');
+    const container = document.querySelector('.container');
+
+
+
+
+
+container.addEventListener("mousemove", (e) => {
+    let horizontal = (window.innerWidth / 2 - e.pageX) / 10;
+    let vertical = (window.innerHeight / 2 - e.pageY) / 10;
+
+    box.style.transform = `rotateX(${vertical}deg) rotateY(${horizontal}deg)`;
+});
+
+container.addEventListener("mouseenter", (e)=>{
+   box.style.transition = ".1s";
+   head.style.transform = "translateZ(120px)"; 
+   man.style.transform = "translateZ(100px)";
+   youtube.style.transform = "translateZ(140px)";
+   form.style.transform = "translateZ(100px)";
+
+
+})
+container.addEventListener("mouseleave", (e)=>{
+   box.style.transition = "all .5s ease";
+   box.style.transform = `rotateX(0deg) rotateY(0deg)`;  
+   head.style.transform = "translateZ(0px)"; 
+    man.style.transform = "translateZ(0px)";
+   youtube.style.transform = "translateZ(0px)";
+   form.style.transform = "translateZ(0px)";
+})
+
+</script>
